@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Amrit Startup Chat</title>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, push, onChildAdded } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyARwA0o13GKKIHuzYM6nLf167a6J_BcaWo",
+authDomain: "amrit-startup.firebaseapp.com",
+projectId: "amrit-startup",
+storageBucket: "amrit-startup.firebasestorage.app",
+messagingSenderId: "851397829213",
+appId: "1:851397829213:web:db9d909f1496e445e2e3b4"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+window.send = function(){
+let msg=document.getElementById("msg").value;
+push(ref(db,"messages"),msg);
+document.getElementById("msg").value="";
+}
+
+onChildAdded(ref(db,"messages"),(snap)=>{
+let div=document.createElement("div");
+div.innerText=snap.val();
+document.getElementById("chat").appendChild(div);
+});
+</script>
+
+<style>
+body{background:#0f172a;color:white;font-family:Arial}
+#chat{height:400px;background:#111827;padding:10px;margin-bottom:10px;overflow:auto;border-radius:10px}
+input{width:80%;padding:10px;border-radius:10px;border:none}
+button{padding:10px;border:none;border-radius:10px;background:#22c55e;color:white}
+</style>
+
+</head>
+
+<body>
+
+<h2>Amrit Startup Chat</h2>
+
+<div id="chat"></div>
+
+<input id="msg" placeholder="Type message">
+<button onclick="send()">Send</button>
+
+</body>
+</html>
